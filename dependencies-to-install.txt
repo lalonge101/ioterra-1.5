@@ -1,0 +1,53 @@
+Instruções para instalar dependências do projeto IoTerra
+
+Observação: rode os comandos abaixo no PowerShell como indicado. Se você usa `pnpm` ou `bun`, adapte os comandos.
+
+1) Pré-requisitos (instale se necessário)
+- Node.js (versão LTS recomendada, ex: 18+ ou 20+)
+- npm (vem com Node) ou pnpm/bun
+- MySQL / MariaDB e extensão PHP PDO MySQL
+- Arduino IDE / PlatformIO para carregar o sketch
+
+------------------------------------------------------------
+2) Gateway (Node.js) - pasta: `gateway`
+Comando rápido (usa package.json existente):
+Set-Location -Path 'E:\IOTERRA\IoTerra\gateway'
+npm install
+
+Se preferir instalar os pacotes explicitamente:
+npm install @serialport/parser-readline cors express serialport socket.io axios express-rate-limit helmet
+
+3) Frontend (Site) - pasta: `Site`
+Comando rápido (instala tudo definido em package.json):
+Set-Location -Path 'E:\IOTERRA\IoTerra\Site'
+npm install
+
+Instalação explícita das dependências (opcional)
+npm install @hookform/resolvers @radix-ui/react-accordion @radix-ui/react-alert-dialog @radix-ui/react-aspect-ratio @radix-ui/react-avatar @radix-ui/react-checkbox @radix-ui/react-collapsible @radix-ui/react-context-menu @radix-ui/react-dialog @radix-ui/react-dropdown-menu @radix-ui/react-hover-card @radix-ui/react-label @radix-ui/react-menubar @radix-ui/react-navigation-menu @radix-ui/react-popover @radix-ui/react-progress @radix-ui/react-radio-group @radix-ui/react-scroll-area @radix-ui/react-select @radix-ui/react-separator @radix-ui/react-slider @radix-ui/react-slot @radix-ui/react-switch @radix-ui/react-tabs @radix-ui/react-toast @radix-ui/react-toggle @radix-ui/react-toggle-group @radix-ui/react-tooltip @tanstack/react-query class-variance-authority clsx cmdk date-fns embla-carousel-react input-otp lucide-react next-themes react react-day-picker react-dom react-hook-form react-resizable-panels react-router-dom recharts sonner tailwind-merge tailwindcss-animate vaul zod socket.io-client
+
+Instalação explícita das devDependencies (opcional)
+npm install -D @eslint/js @tailwindcss/typography @types/node @types/react @types/react-dom @vitejs/plugin-react-swc autoprefixer eslint eslint-plugin-react-hooks eslint-plugin-react-refresh globals lovable-tagger postcss tailwindcss typescript typescript-eslint vite
+
+4) Dependências PHP / MySQL
+- As únicas dependências runtime são o PHP com PDO MySQL habilitado. Exemplo (Windows): habilite `php_pdo_mysql` no php.ini.
+- Importe o SQL: `Backend/ioterra_arduino.sql` no seu MySQL/phpMyAdmin para criar tabelas e dados iniciais.
+
+5) Variáveis de ambiente recomendadas
+# Para o gateway (PowerShell)
+$env:SERIAL_PATH='COM3'                 # ajuste conforme sua porta
+$env:SERIAL_BAUD='115200'
+$env:PHP_API_URL='http://localhost/IOTERRA/Backend/ioterra_api_arduino.php'
+$env:PHP_API_KEY='sua_chave_php_aqui'   # opcional, se configurar no PHP
+$env:GATEWAY_API_KEY='sua_chave_gateway' # opcional, protege /send e WebSocket
+$env:ALLOWED_ORIGINS='http://localhost:5173'
+
+# Para o servidor web (PHP), configure envs ou defina no vhost:
+DB_HOST, DB_NAME, DB_USER, DB_PASS, PHP_API_KEY, GATEWAY_URL, GATEWAY_API_KEY
+
+------------------------------------------------------------
+Notas finais
+- Recomendo rodar `npm install` nas pastas `gateway` e `Site` (isso instalará versões corretas conforme os package.json). Instalar explicitamente as listas acima também funciona.
+- Se houver erros de permissão na porta serial (Linux/macOS), dê permissão ao usuário: `sudo usermod -a -G dialout $USER` (ou ajuste udev rules).
+- Se quiser, eu executo a instalação e testes locais se você me autorizar e o ambiente aqui tiver `npm` disponível; no momento esse ambiente não consegue rodar `npm`.
+
+Arquivo gerado automaticamente: `dependencies-to-install.txt`
