@@ -72,3 +72,4 @@ Problemas comuns e como reportar:
 - Se `npm install` falhar, cole o log aqui e eu ajudarei.
 - Se a serial não abrir, verifique `SERIAL_PATH` e permissões.
 # ioterra-1.4
+# ioterra-1.5
